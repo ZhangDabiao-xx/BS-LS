@@ -1,10 +1,10 @@
 package example.beamsearch.application;
 
-import org.example.beamsearch.common.Box;
-import org.example.beamsearch.common.Instance;
-import org.example.beamsearch.common.StageLowerBound;
-import org.example.beamsearch.lb.entity.Item;
-import org.example.beamsearch.lb.solver.RectangleLowerBoundSolver;
+import example.beamsearch.common.Box;
+import example.beamsearch.common.Instance;
+import example.beamsearch.common.StageLowerBound;
+import example.beamsearch.lb.entity.Item;
+import example.beamsearch.lb.solver.RectangleLowerBoundSolver;
 
 import java.util.ArrayList;
 import java.util.function.BooleanSupplier;

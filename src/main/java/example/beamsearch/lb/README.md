@@ -77,7 +77,7 @@ https://arxiv.org/pdf/1909.06835 。旋转方向逐件取最小值是本实现�
 ## 独立 CLASSData 验证
 
 ```powershell
-mvn exec:java '-Dexec.mainClass=org.example.beamsearch.lb.validation.ClassDataLowerBoundApplication' '-Dexec.args=data/CLASSData data/lbValidation/run1 data/CLASSDataResult_NOROTATION6 data/CLASSDataResult_2 --ccm1'
+mvn compile exec:java '-Dexec.mainClass=example.beamsearch.lb.validation.ClassDataLowerBoundApplication' '-Dexec.args=data/inputData/CLASSData data/outputData/lbValidation/run1'
 ```
 
 前两个参数是输入根目录、新的验证输出目录。后两个可选参数是现有不旋转/旋转排样结果根目录；

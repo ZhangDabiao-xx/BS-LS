@@ -1,9 +1,9 @@
 package example.beamsearch.application;
 
-import org.example.beamsearch.algo.BeamSearch;
-import org.example.beamsearch.common.*;
-import org.example.beamsearch.lb.solver.RectangleLowerBoundSolver;
-import org.example.beamsearch.spacemanager.SpaceManager;
+import example.beamsearch.algo.BeamSearch;
+import example.beamsearch.common.*;
+import example.beamsearch.lb.solver.RectangleLowerBoundSolver;
+import example.beamsearch.spacemanager.SpaceManager;
 
 import java.util.*;
 

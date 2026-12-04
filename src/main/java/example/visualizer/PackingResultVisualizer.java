@@ -42,9 +42,9 @@ import java.util.Map;
  *
  * <h3>数据来源</h3>
  * <ol>
- *   <li>{@code data/packResult2/{case}/polygons.json}
+ *   <li>{@code <resultDir>/{case}/polygons.json}
  *       —— NFPToBeamSearchBridge 生成的多边形顶点</li>
- *   <li>{@code data/packResult2/{case}/optimized.csv}
+ *   <li>{@code <resultDir>/{case}/optimized.csv}
  *       —— LoadingTestRun 输出的排样放置结果</li>
  * </ol>
  *
@@ -112,11 +112,14 @@ public final class PackingResultVisualizer {
      * @throws IOException 当排样结果无法读取或 PNG 文件无法写入时抛出
      */
     public static void main(String[] args) throws IOException {
-        String resultDiectory = "data\\irrectangle\\ALClass\\ALClass_600s\\Packing";
-        String outputDirectory = "data\\irrectangle\\ALClass\\ALClass_600s\\Packing_pic";
-
+        if (args.length != 0 && args.length != 2 && args.length != 3) {
+            throw new IllegalArgumentException("用法: PackingResultVisualizer [<排样结果目录> <PNG输出目录> [案例名称]]");
+        }
+        Path firstRun = Path.of("data", "outputData", "irrectangle3", "300", "test1_300s");
+        Path input = args.length == 0 ? firstRun.resolve("Packing") : Path.of(args[0]);
+        Path output = args.length == 0 ? firstRun.resolve("Packing_png") : Path.of(args[1]);
         String caseName = args.length == 3 ? args[2] : "";
-        visualize(Path.of(resultDiectory), Path.of(outputDirectory), caseName);
+        visualize(input, output, caseName);
     }
 
     /**

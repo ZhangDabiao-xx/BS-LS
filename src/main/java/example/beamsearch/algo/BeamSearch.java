@@ -1,13 +1,13 @@
 package example.beamsearch.algo;
 
-import org.example.beamsearch.blockgenerator.BlockGenerator;
-import org.example.beamsearch.application.PackingRuntimeConfig;
-import org.example.beamsearch.application.PackingDeadline;
-import org.example.beamsearch.application.PackingConvergenceRecorder;
-import org.example.beamsearch.blockgenerator.GeneralBlock;
-import org.example.beamsearch.common.*;
-import org.example.beamsearch.spacemanager.SpaceManager;
-import org.example.beamsearch.state.State;
+import example.beamsearch.blockgenerator.BlockGenerator;
+import example.beamsearch.application.PackingRuntimeConfig;
+import example.beamsearch.application.PackingDeadline;
+import example.beamsearch.application.PackingConvergenceRecorder;
+import example.beamsearch.blockgenerator.GeneralBlock;
+import example.beamsearch.common.*;
+import example.beamsearch.spacemanager.SpaceManager;
+import example.beamsearch.state.State;
 
 import java.util.*;
 

@@ -1,6 +1,6 @@
 package example.beamsearch.common;
 
-import org.example.beamsearch.blockgenerator.GeneralBlock;
+import example.beamsearch.blockgenerator.GeneralBlock;
 
 public class PlacedBlock {
     public GeneralBlock block;

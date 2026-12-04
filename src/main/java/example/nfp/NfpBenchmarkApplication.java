@@ -2,9 +2,9 @@ package example.nfp;
 
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonParser;
-import org.example.beamsearch.application.NFPToBeamSearchBridge;
-import org.example.beamsearch.application.PackingRuntimeConfig;
-import org.example.beamsearch.application.RunReportWriter;
+import example.beamsearch.application.NFPToBeamSearchBridge;
+import example.beamsearch.application.PackingRuntimeConfig;
+import example.beamsearch.application.RunReportWriter;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.LinkedHashMap;

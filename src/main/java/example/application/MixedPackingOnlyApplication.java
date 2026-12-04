@@ -1,15 +1,14 @@
 package example.application;
 
-import org.example.beamsearch.application.PackingConvergenceRecorder;
-import org.example.beamsearch.application.PackingRuntimeConfig;
+import example.beamsearch.application.PackingConvergenceRecorder;
+import example.beamsearch.application.PackingRuntimeConfig;
 
 import java.io.IOException;
 import java.nio.file.Path;
 
 /** 混排实验入口二：复用 NFP，只执行矩形化和排样；独立于 CLASSData 纯矩形入口。 */
 public final class MixedPackingOnlyApplication {
-    private static final Path INPUT_PATH = Path.of("data", "inputData2");
-    private static final Path NFP_PATH = Path.of("data", "Test_12_02", "NPF");
+    private static final Path OUTPUT_DIRECTORY = Path.of("data", "outputData", "mixedPacking");
 
     /** null 沿用 PackingRuntimeConfig；可在 IDE 改成 60L、120L 等秒数。 */
     private static final Long PACKING_SECONDS = null;
@@ -20,19 +19,26 @@ public final class MixedPackingOnlyApplication {
     private MixedPackingOnlyApplication() { }
 
     public static void main(String[] args) throws IOException {
-        for (int i = 0; i < RUN_COUNT; i++) {
-            System.out.printf("复用 NFP 排样 %d/%d%n", i + 1, RUN_COUNT);
-            if (args.length != 0 && args.length != 3 && args.length != 4) {
-                throw new IllegalArgumentException("用法: MixedPackingOnlyApplication [<案例JSON或目录> <NFP文件或目录> <排样输出目录> [排样秒数]]");
-            }
-            Path input = args.length == 0 ? INPUT_PATH : Path.of(args[0]);
-            Path nfp = args.length == 0 ? NFP_PATH : Path.of(args[1]);
-            Path output = Path.of("data", "Test_12_02","4", "test"+(i+1)+"_300s");
-            Long seconds = args.length == 4 ? Long.valueOf(args[3]) : PACKING_SECONDS;
-            var statistics = new PackingConvergenceRecorder.Config(ENABLE_CONVERGENCE_STATISTICS,
-                    SAMPLE_INTERVAL_MS, output.resolve("convergence"));
-            run(input, nfp, output, seconds, statistics);
+        if (args.length != 0 && args.length != 3 && args.length != 4) {
+            throw new IllegalArgumentException("用法: MixedPackingOnlyApplication [<案例JSON或目录> <NFP文件或目录> <排样输出目录> [排样秒数]]");
         }
+        if (args.length > 0) {
+            Path output = Path.of(args[2]);
+            Long seconds = args.length == 4 ? Long.valueOf(args[3]) : PACKING_SECONDS;
+            run(Path.of(args[0]), Path.of(args[1]), output, seconds, statistics(output));
+            return;
+        }
+        for (int runIndex = 1; runIndex <= RUN_COUNT; runIndex++) {
+            System.out.printf("复用 NFP 排样 %d/%d%n", runIndex, RUN_COUNT);
+            Path output = OUTPUT_DIRECTORY.resolve("test" + runIndex);
+            run(NfpOnlyApplication.INPUT_PATH, NfpOnlyApplication.OUTPUT_DIRECTORY,
+                    output, PACKING_SECONDS, statistics(output));
+        }
+    }
+
+    private static PackingConvergenceRecorder.Config statistics(Path output) {
+        return new PackingConvergenceRecorder.Config(ENABLE_CONVERGENCE_STATISTICS,
+                SAMPLE_INTERVAL_MS, output.resolve("convergence"));
     }
 
     /** 覆盖只包围此次混排调用，异常退出也恢复，避免影响随后运行的纯矩形或正式入口。 */

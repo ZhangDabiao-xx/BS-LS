@@ -1,7 +1,7 @@
 package example.beamsearch.algo;
 
-import org.example.beamsearch.application.MixedRepackConfig;
-import org.example.beamsearch.common.RepackStatistics;
+import example.beamsearch.application.MixedRepackConfig;
+import example.beamsearch.common.RepackStatistics;
 
 import java.util.HashSet;
 import java.util.Set;

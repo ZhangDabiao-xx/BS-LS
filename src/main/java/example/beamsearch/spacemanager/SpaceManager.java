@@ -1,7 +1,7 @@
 package example.beamsearch.spacemanager;
 
-import org.example.beamsearch.common.PlacedCuboid;
-import org.example.beamsearch.common.Space;
+import example.beamsearch.common.PlacedCuboid;
+import example.beamsearch.common.Space;
 
 import java.util.ArrayList;
 import java.util.Comparator;

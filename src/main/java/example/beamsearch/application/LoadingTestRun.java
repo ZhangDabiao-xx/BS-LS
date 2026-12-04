@@ -1,8 +1,8 @@
 package example.beamsearch.application;
 
-import org.example.beamsearch.common.*;
-import org.example.beamsearch.lb.entity.Item;
-import org.example.beamsearch.lb.solver.RectangleLowerBoundSolver;
+import example.beamsearch.common.*;
+import example.beamsearch.lb.entity.Item;
+import example.beamsearch.lb.solver.RectangleLowerBoundSolver;
 
 import java.io.*;
 import java.nio.charset.StandardCharsets;

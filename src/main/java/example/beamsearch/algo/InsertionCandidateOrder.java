@@ -1,7 +1,7 @@
 package example.beamsearch.algo;
 
-import org.example.beamsearch.common.Box;
-import org.example.beamsearch.common.Instance;
+import example.beamsearch.common.Box;
+import example.beamsearch.common.Instance;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;

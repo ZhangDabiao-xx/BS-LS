@@ -1,9 +1,9 @@
 package example.application;
 
-import org.example.beamsearch.application.NFPToBeamSearchBridge;
-import org.example.beamsearch.application.PackingConvergenceRecorder;
-import org.example.nfp.NfpRoutingConfig;
-import org.example.nfp.NfpStitchingRouter;
+import example.beamsearch.application.NFPToBeamSearchBridge;
+import example.beamsearch.application.PackingConvergenceRecorder;
+import example.nfp.NfpRoutingConfig;
+import example.nfp.NfpStitchingRouter;
 
 import java.io.IOException;
 import java.nio.file.Files;

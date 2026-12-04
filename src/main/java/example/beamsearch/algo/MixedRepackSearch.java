@@ -1,10 +1,10 @@
 package example.beamsearch.algo;
 
-import org.example.beamsearch.application.MixedRepackConfig;
-import org.example.beamsearch.application.PackingConvergenceRecorder;
-import org.example.beamsearch.application.PackingDeadline;
-import org.example.beamsearch.common.*;
-import org.example.beamsearch.spacemanager.SpaceManager;
+import example.beamsearch.application.MixedRepackConfig;
+import example.beamsearch.application.PackingConvergenceRecorder;
+import example.beamsearch.application.PackingDeadline;
+import example.beamsearch.common.*;
+import example.beamsearch.spacemanager.SpaceManager;
 
 import java.util.*;
 import java.util.function.LongSupplier;

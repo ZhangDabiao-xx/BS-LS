@@ -1,8 +1,8 @@
 package example.beamsearch.lb.validation;
 
 import com.google.gson.GsonBuilder;
-import org.example.beamsearch.lb.entity.Item;
-import org.example.beamsearch.lb.solver.RectangleLowerBoundSolver;
+import example.beamsearch.lb.entity.Item;
+import example.beamsearch.lb.solver.RectangleLowerBoundSolver;
 
 import java.io.BufferedWriter;
 import java.io.IOException;

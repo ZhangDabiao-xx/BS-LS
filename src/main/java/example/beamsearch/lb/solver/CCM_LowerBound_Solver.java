@@ -1,8 +1,8 @@
 package example.beamsearch.lb.solver;
 
-import org.example.beamsearch.lb.entity.Item;
-import org.example.beamsearch.lb.util.CommonUtil;
-import org.example.beamsearch.lb.util.DffUtil;
+import example.beamsearch.lb.entity.Item;
+import example.beamsearch.lb.util.CommonUtil;
+import example.beamsearch.lb.util.DffUtil;
 
 import java.math.BigInteger;
 import java.util.ArrayList;

@@ -1,6 +1,6 @@
 package example.beamsearch.common;
 
-import org.example.beamsearch.state.State;
+import example.beamsearch.state.State;
 
 import java.util.ArrayList;
 import java.util.Collections;

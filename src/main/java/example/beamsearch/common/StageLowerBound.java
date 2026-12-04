@@ -1,6 +1,6 @@
 package example.beamsearch.common;
 
-import org.example.beamsearch.lb.solver.RectangleLowerBoundSolver;
+import example.beamsearch.lb.solver.RectangleLowerBoundSolver;
 
 /**
  * 混排中一个独立优化阶段的下界记录。

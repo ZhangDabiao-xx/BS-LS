@@ -1,16 +1,16 @@
 package example.beamsearch.application;
 
-import org.example.beamsearch.algo.BeamSearch;
-import org.example.beamsearch.common.BoardStateSnapshot;
-import org.example.beamsearch.common.Box;
-import org.example.beamsearch.common.ExecutionResult;
-import org.example.beamsearch.common.Instance;
-import org.example.beamsearch.common.PlacedCuboid;
-import org.example.beamsearch.common.RepackStatistics;
-import org.example.beamsearch.common.Solution;
-import org.example.beamsearch.common.Space;
-import org.example.beamsearch.common.SpaceComparator;
-import org.example.beamsearch.spacemanager.SpaceManager;
+import example.beamsearch.algo.BeamSearch;
+import example.beamsearch.common.BoardStateSnapshot;
+import example.beamsearch.common.Box;
+import example.beamsearch.common.ExecutionResult;
+import example.beamsearch.common.Instance;
+import example.beamsearch.common.PlacedCuboid;
+import example.beamsearch.common.RepackStatistics;
+import example.beamsearch.common.Solution;
+import example.beamsearch.common.Space;
+import example.beamsearch.common.SpaceComparator;
+import example.beamsearch.spacemanager.SpaceManager;
 
 import java.util.ArrayList;
 import java.util.Comparator;

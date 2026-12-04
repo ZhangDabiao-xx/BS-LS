@@ -1,5 +1,5 @@
 package example.beamsearch.common;
-import org.example.beamsearch.lb.solver.RectangleLowerBoundSolver;
+import example.beamsearch.lb.solver.RectangleLowerBoundSolver;
 
 import java.util.*;
 

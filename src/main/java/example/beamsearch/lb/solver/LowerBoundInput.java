@@ -1,6 +1,6 @@
 package example.beamsearch.lb.solver;
 
-import org.example.beamsearch.lb.entity.Item;
+import example.beamsearch.lb.entity.Item;
 
 /** Validated copies, with forced orientations resolved and a common scale removed. */
 record LowerBoundInput(int width, int height, Item[] items) {

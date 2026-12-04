@@ -1,7 +1,7 @@
 package example.beamsearch.application;
 
-import org.example.beamsearch.common.ExecutionResult;
-import org.example.beamsearch.common.RepackStatistics;
+import example.beamsearch.common.ExecutionResult;
+import example.beamsearch.common.RepackStatistics;
 
 import java.io.BufferedWriter;
 import java.io.IOException;

@@ -3,10 +3,10 @@ package example.beamsearch.application;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
-import org.example.beamsearch.common.ExecutionResult;
-import org.example.beamsearch.common.PlacedCuboid;
-import org.example.beamsearch.common.RepackStatistics;
-import org.example.beamsearch.common.Solution;
+import example.beamsearch.common.ExecutionResult;
+import example.beamsearch.common.PlacedCuboid;
+import example.beamsearch.common.RepackStatistics;
+import example.beamsearch.common.Solution;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;

@@ -1,9 +1,9 @@
 package example.beamsearch.state;
 
-import org.example.beamsearch.blockgenerator.BlockGenerator;
-import org.example.beamsearch.blockgenerator.GeneralBlock;
-import org.example.beamsearch.common.*;
-import org.example.beamsearch.spacemanager.SpaceManager;
+import example.beamsearch.blockgenerator.BlockGenerator;
+import example.beamsearch.blockgenerator.GeneralBlock;
+import example.beamsearch.common.*;
+import example.beamsearch.spacemanager.SpaceManager;
 
 import java.util.ArrayList;
 import java.util.Collections;

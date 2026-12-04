@@ -1,13 +1,13 @@
 package example.application;
 
-import org.example.nfp.NfpRoutingConfig;
+import example.nfp.NfpRoutingConfig;
 
 import java.nio.file.Path;
 
 /** 混排实验入口一：只求解 NFP；可在 IDE 修改配置或通过参数指定独立实验目录。 */
 public final class NfpOnlyApplication {
-    private static final Path INPUT_PATH = Path.of("data", "inputData3");
-    private static final Path OUTPUT_DIRECTORY = Path.of("data", "irrectangle2", "test_nfp");
+    static final Path INPUT_PATH = Path.of("data", "inputData", "inputData3");
+    static final Path OUTPUT_DIRECTORY = Path.of("data", "outputData", "irrectangle2", "test_nfp");
     // 修改 NFP 路线、束宽、预算等时，只需在这里传入另一份 Settings。
     private static final NfpRoutingConfig.Settings SETTINGS = NfpRoutingConfig.defaults();
 

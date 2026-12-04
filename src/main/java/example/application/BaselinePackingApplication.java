@@ -1,6 +1,6 @@
 package example.application;
 
-import org.example.beamsearch.application.PackingConvergenceRecorder;
+import example.beamsearch.application.PackingConvergenceRecorder;
 
 import java.io.IOException;
 import java.nio.file.Path;
@@ -12,8 +12,9 @@ import java.nio.file.Path;
  */
 public final class BaselinePackingApplication {
 
-    //运行次数
-    private static final int number = 10;
+    private static final int RUN_COUNT = 1;
+    private static final Path INPUT_PATH = Path.of("data", "inputData", "inputData3");
+    private static final Path OUTPUT_DIRECTORY = Path.of("data", "outputData", "test1_300");
     /**
      * 收敛统计开关：只有设为 true 才采样和输出 CSV，不影响纯矩形入口。
      */
@@ -25,25 +26,26 @@ public final class BaselinePackingApplication {
     /**
      * 统计输出根目录，每个案例在其同名子目录内输出优先件和普通件两个 CSV。
      */
-    private static final Path CONVERGENCE_OUTPUT_DIRECTORY = Path.of("data", "irrectangle", "packingConvergence2");
+    private static final Path CONVERGENCE_OUTPUT_DIRECTORY = OUTPUT_DIRECTORY.resolve("convergence");
 
     private BaselinePackingApplication() {
     }
 
     public static void main(String[] args) throws IOException {
+        if (args.length != 0 && args.length != 3) {
+            throw new IllegalArgumentException("用法: BaselinePackingApplication [<案例JSON或目录> <NFP输出目录> <排样输出目录>]");
+        }
         PackingConvergenceRecorder.Config statistics = new PackingConvergenceRecorder.Config(
                 ENABLE_CONVERGENCE_STATISTICS, CONVERGENCE_SAMPLE_INTERVAL_MS, CONVERGENCE_OUTPUT_DIRECTORY);
-
-        for (int i = 0; i < number; i++) {
-            System.out.printf("完整混排 %d/%d%n", i + 1, number);
-            Path DEFAULT_CASE_PATH = Path.of("data", "inputData3");
-            /* 默认 NFP 输出目录。 */
-            Path NFP_OUTPUT_DIRECTORY = Path.of("data", "irrectangle3", "300", "test"+(i+1)+"_300s", "NPF");
-            /* 默认混排输出目录；桥接文件保存在其 material/<案例名>/ 子目录。 */
-            Path PACKING_OUTPUT_DIRECTORY = Path.of("data", "irrectangle3", "300", "test"+(i+1)+"_300s", "Packing");
-            run(DEFAULT_CASE_PATH, NFP_OUTPUT_DIRECTORY, PACKING_OUTPUT_DIRECTORY, statistics);
+        if (args.length == 3) {
+            run(Path.of(args[0]), Path.of(args[1]), Path.of(args[2]), statistics);
+            return;
         }
-
+        for (int runIndex = 1; runIndex <= RUN_COUNT; runIndex++) {
+            System.out.printf("完整混排 %d/%d%n", runIndex, RUN_COUNT);
+            Path output = OUTPUT_DIRECTORY.resolve("test" + runIndex + "_300s");
+            run(INPUT_PATH, output.resolve("NFP"), output.resolve("Packing"), statistics);
+        }
     }
 
     /**

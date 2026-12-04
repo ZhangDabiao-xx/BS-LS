@@ -1,7 +1,7 @@
 package example.beamsearch.blockgenerator;
 
-import org.example.beamsearch.common.Box;
-import org.example.beamsearch.common.Instance;
+import example.beamsearch.common.Box;
+import example.beamsearch.common.Instance;
 
 import java.util.*;
 

@@ -3,8 +3,8 @@ package example.application;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
-import org.example.beamsearch.application.PackingRuntimeConfig;
-import org.example.nfp.NfpRoutingConfig;
+import example.beamsearch.application.PackingRuntimeConfig;
+import example.nfp.NfpRoutingConfig;
 
 import java.io.IOException;
 import java.nio.file.Files;

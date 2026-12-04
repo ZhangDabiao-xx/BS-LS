@@ -43,14 +43,17 @@ public final class OutputDataVisualizer {
     /**
      * 启动 NFP 拼接结果的独立可视化。
      *
-     * @param args 必须依次为：单个 NFP {@code .txt} 结果文件或结果目录、PNG 输出目录
+     * @param args 可依次指定单个 NFP {@code .txt} 结果文件或结果目录、PNG 输出目录
      * @throws IOException 当 NFP 结果不可读或 PNG 文件无法写入时抛出
      */
     public static void main(String[] args) throws IOException {
-
-        String nfpResultPath = "data\\BA01_NFP";
-        String pictureDiectory = "data\\BA01_NFPPicture";
-        visualize(Path.of(nfpResultPath), Path.of(pictureDiectory));
+        if (args.length != 0 && args.length != 2) {
+            throw new IllegalArgumentException("用法: OutputDataVisualizer [<NFP文件或目录> <PNG输出目录>]");
+        }
+        Path outputRoot = Path.of("data", "outputData", "irrectangle2");
+        Path input = args.length == 0 ? outputRoot.resolve("test_nfp") : Path.of(args[0]);
+        Path output = args.length == 0 ? outputRoot.resolve("test_nfp_png") : Path.of(args[1]);
+        visualize(input, output);
     }
 
     /**
